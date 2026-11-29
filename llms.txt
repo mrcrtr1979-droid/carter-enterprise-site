@@ -1,0 +1,19 @@
+# Carter Enterprise LLC
+
+> Carter Enterprise LLC is a Wyoming limited liability company (Wyoming Secretary of State Filing ID 2026-001999681, initial filing 2026-06-08, read 2026-11-27 in the [business search](https://wyobiz.wyo.gov/Business/FilingSearch.aspx)). It publishes dated public records of what AI engines say. The compilation is free to use with credit (CC BY 4.0); the raw answer text from each AI service is not licensed by us, and each provider's terms may apply. This file was built on 2026-11-28.
+
+## Pages
+- [Company page](https://carterenterprise.llc/): the six properties and the record's numbers with their dates.
+- [Using the record](https://carterenterprise.llc/licensing/): the free license (CC BY 4.0 for the compilation), how to verify the record, and what the record does not claim. The paid license and paid feed this page offered closed on 2026-11-27.
+- [Claude operations setup](https://carterenterprise.llc/claude-operations-setup/): one service; scope, limits, delivery clock and refund terms are on the page as of 2026-11-28.
+- [Brand](https://carterenterprise.llc/brand/): the locked marks and colors.
+
+## The record
+- [Free index](https://api.receiptsindex.com/v1/index): 3,974 rows and 107 dates with rows, spanning 2026-07-29 to 2026-11-28, read on 2026-11-28.
+- [Free sample row](https://api.receiptsindex.com/v1/sample)
+- [API discovery](https://api.receiptsindex.com/.well-known/x402): paid routes paused, read on 2026-11-28.
+- [Edition 1 DOI](https://doi.org/10.5281/zenodo.23626831): window 2026-09-01 to 2026-10-13.
+- [Public repository](https://github.com/mrcrtr1979-droid/namebeam-visibility-index)
+
+## Contact
+- [Email](mailto:terry@namebeam.ai): questions about the record or the setup service
