@@ -38,7 +38,52 @@
  <div class="legs"><a href="https://trunkline.money">trunkline.money</a><a href="https://namebeam.ai">namebeam.ai</a><a href="https://thereceiptsindex.com">thereceiptsindex.com</a><a href="https://receiptsindex.com">receiptsindex.com</a><a href="https://api.receiptsindex.com">api.receiptsindex.com</a></div>
  <div class="fnav"><a href="/">Home</a><a href="/licensing/">Licensing</a><a href="/claude-operations-setup/">Claude operations setup</a><a href="/brand/">Brand</a></div>
  <div class="legal">Carter Enterprise LLC, 30 N Gould St, Suite 65270, Sheridan, WY 82801. Educational and marketing service. No guarantee of rankings, traffic, or revenue.</div></div></footer>
-<!-- Page views for the method sales page: namebeam.ai PostHog loader in page-view-only mode (no page-leave events, recording, surveys, vitals or flags). The script file always downloads; under Do Not Track or Global Privacy Control it never starts PostHog and sends nothing. Buy clicks stay counted by the namebeam.ai/go/ redirects. -->
+<!-- Pageview mode keeps autocapture and replay off. Explicit buy_click reports a
+     Method button activation only. Both respect Do Not Track and Global Privacy Control. -->
 <script src="https://namebeam.ai/posthog.js" data-ph-mode="pageviews" defer></script>
+<script>
+/* Measure deliberate Method checkout clicks. No visitor ID, storage or raw campaign values. */
+(function () {
+  'use strict';
+  if (location.origin !== 'https://carterenterprise.llc' ||
+      !/^\/method\/(index\.html)?$/.test(location.pathname)) return;
+
+  function measure(event) {
+    if (!event.isTrusted || event.defaultPrevented ||
+        event.button !== (event.type === 'click' ? 0 : 1)) return;
+    try {
+      if (navigator.globalPrivacyControl || ['1', 'yes'].includes(navigator.doNotTrack) ||
+          window.doNotTrack === '1' || navigator.msDoNotTrack === '1') return;
+      var ph = window.posthog;
+      if (ph && ph.has_opted_out_capturing && ph.has_opted_out_capturing()) return;
+      var link = event.target.closest('a.buy');
+      if (!link) return;
+      var url = new URL(link.href);
+      if (url.origin !== 'https://namebeam.ai' || url.username || url.password ||
+          url.search || url.hash || !/^\/go\/(cohort|book)$/.test(url.pathname)) return;
+      var cohort = url.pathname === '/go/cohort';
+      var props = { path: '/method/', offer: cohort ? 'cohort' : 'book',
+        platform: cohort ? 'stripe' : 'gumroad', source_page: 'ce_method' };
+      // Preserve the untagged link for previews, copied links and affiliate attribution.
+      if (cohort && !window.endorsely_referral &&
+          !/[?&](ref|affiliate|client_reference_id|via|endorsely)=/i.test(location.search)) {
+        var original = link.getAttribute('href');
+        url.searchParams.set('client_reference_id', 'method_cohort');
+        var tagged = url.href;
+        link.href = tagged;
+        setTimeout(function () {
+          if (link.href === tagged) link.setAttribute('href', original);
+        }, 0);
+        props.checkout_ref = 'method_cohort';
+      }
+      if (ph && typeof ph.capture === 'function') {
+        ph.capture('buy_click', props, {send_instantly: true, transport: 'sendBeacon'});
+      }
+    } catch (_) { /* Navigation must still work if analytics is unavailable. */ }
+  }
+  window.addEventListener('click', measure);
+  window.addEventListener('auxclick', measure);
+})();
+</script>
 </body>
 </html>
